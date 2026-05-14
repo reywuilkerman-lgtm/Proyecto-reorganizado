@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b0d0e">
+    <link rel="manifest" href="manifest.json">
+    <title>Finanzas - Control</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo"><i class="fas fa-chart-line"></i> <span>FINANZAS</span></div>
+        <div id="date-now"></div>
+    </header>
+
+    <nav class="tab-bar">
+        <button class="tab-btn active" onclick="openTab('finanzas')">
+            <i class="fas fa-wallet"></i><span>Cartera</span>
+        </button>
+        <button class="tab-btn" onclick="openTab('conversor')">
+            <i class="fas fa-exchange-alt"></i><span>Conversor</span>
+        </button>
+    </nav>
+
+    <main class="container">
+        <div id="tab-finanzas" class="tab-content active">
+            <section class="tasa-card">
+                <span>TASA BCV (Bs.)</span>
+                <input type="number" id="tasaBCV" value="45.50" step="0.01">
+            </section>
+
+            <div class="balance-display">
+                <div class="balance-item">
+                    <small>Saldo Total Bolívares</small>
+                    <h1 id="displayBS">0,00 Bs.</h1>
+                </div>
+                <div class="balance-item">
+                    <small>Equivalente Dólares</small>
+                    <h2 id="displayUSD">$ 0,00</h2>
+                </div>
+            </div>
+
+            <div class="input-panel">
+                <input type="text" id="concepto" placeholder="Concepto (ej. Almuerzo)">
+                <div class="row">
+                    <input type="number" id="montoInput" placeholder="Monto">
+                    <select id="monedaInput">
+                        <option value="USD">$ USD</option>
+                        <option value="BS">Bs. BS</option>
+                    </select>
+                </div>
+                <div class="row-buttons">
+                    <button onclick="registrarMovimiento('ingreso')" class="btn-add">Ingreso</button>
+                    <button onclick="registrarMovimiento('retiro')" class="btn-withdraw">Retiro</button>
+                </div>
+            </div>
+
+            <section class="history-section">
+                <div class="history-header">
+                    <h3>Movimientos</h3>
+                    <button onclick="limpiarHistorial()" class="btn-clear-text">Borrar Todo</button>
+                </div>
+                <div id="listaHistorial"></div>
+            </section>
+        </div>
+
+        <div id="tab-conversor" class="tab-content">
+            <h3 style="margin-top:0">Conversor Rápido</h3>
+            <div class="input-panel">
+                <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:15px">Conversión rápida basada en la tasa BCV guardada.</p>
+                <label style="font-size:0.8rem; color:var(--accent-green)">Bolívares (Bs.):</label>
+                <input type="number" id="convBS" placeholder="Ej. 100" oninput="convertirDivisa('BS')">
+                
+                <div style="text-align:center; margin:10px 0; color:var(--accent-green)"><i class="fas fa-sync-alt"></i></div>
+                
+                <label style="font-size:0.8rem; color:var(--accent-green)">Dólares ($):</label>
+                <input type="number" id="convUSD" placeholder="Ej. 20" oninput="convertirDivisa('USD')">
+                
+                <div id="resultadoConv" style="margin-top:15px; padding:15px; background:#1c2227; border-radius:10px; text-align:center; display:none">
+                    <span id="txtResultado" style="font-weight:bold; font-size:1.1rem"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }</script>
+</body>
+</html>

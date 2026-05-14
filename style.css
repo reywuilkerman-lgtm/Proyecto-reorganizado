@@ -1,0 +1,44 @@
+:root {
+    --bg-dark: #0b0d0e; --card-dark: #161a1d; --accent-green: #00e676;
+    --withdraw-red: #ff5252; --text-main: #ffffff; --text-dim: #90a4ae;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body { 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+    margin: 0; background: var(--bg-dark); color: var(--text-main); 
+    padding-bottom: 20px;
+    overscroll-behavior-y: contain; 
+}
+
+.main-header { background: var(--card-dark); padding: 15px; display: flex; justify-content: space-between; border-bottom: 1px solid #2d3339; position: sticky; top:0; z-index:10; }
+.logo { color: var(--accent-green); font-weight: bold; }
+#date-now { font-size: 0.8rem; color: var(--text-dim); }
+
+.tab-bar { display: flex; background: var(--card-dark); border-bottom: 1px solid #2d3339; position: sticky; top:54px; z-index:10; }
+.tab-btn { flex: 1; padding: 12px; border: none; background: none; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.75rem; cursor: pointer; }
+.tab-btn.active { color: var(--accent-green); border-bottom: 2px solid var(--accent-green); }
+
+.container { padding: 15px; max-width: 500px; margin: auto; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.tasa-card { background: var(--card-dark); padding: 12px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #2d3339; margin-bottom: 15px; }
+#tasaBCV { background: transparent; border: none; color: var(--accent-green); font-size: 1.2rem; font-weight: bold; width: 100px; text-align: right; outline:none; }
+
+.balance-display { text-align: center; margin: 20px 0 25px; }
+#displayBS { font-size: 2.5rem; margin: 0; letter-spacing: -1px; }
+#displayUSD { color: var(--accent-green); font-size: 1.2rem; margin: 5px 0; }
+
+.input-panel { background: var(--card-dark); padding: 20px; border-radius: 15px; border: 1px solid #2d3339; }
+input, select { background: #1c2227; border: 1px solid #2d3339; color: white; padding: 12px; border-radius: 8px; width: 100%; margin-bottom: 10px; outline:none; font-size: 1rem; }
+
+.row, .row-buttons { display: flex; gap: 10px; }
+.btn-add { background: var(--accent-green); color: black; flex: 1; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-withdraw { background: var(--withdraw-red); color: white; flex: 1; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+.history-item { background: var(--card-dark); padding: 15px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; border: 1px solid #2d3339; }
+.ingreso { border-left: 4px solid var(--accent-green); }
+.retiro { border-left: 4px solid var(--withdraw-red); }
+.btn-clear-text { background: none; border: none; color: var(--withdraw-red); cursor: pointer; font-size: 0.8rem; }
